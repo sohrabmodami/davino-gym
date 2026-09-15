@@ -103,8 +103,8 @@ export default function NatureKidsRegister() {
 
   useSeo({
     title: 'ثبت‌نام سنگ‌نوردی طبیعت کودکان | آکادمی داوینو',
-    description: 'ثبت‌نام برنامه آموزشی سنگ‌نوردی طبیعت ویژه کودکان — چهارشنبه ۴ شهریور، منطقه گسیل، جاده چالوس.',
-    keywords: 'سنگ‌نوردی کودکان, سنگ‌نوردی طبیعت, داوینو, گسیل, جاده چالوس',
+    description: 'ثبت‌نام برنامه آموزشی سنگ‌نوردی طبیعت ویژه کودکان — جمعه ۳ مهر، منطقه وردیج، انتهای اتوبان همت غرب.',
+    keywords: 'سنگ‌نوردی کودکان, سنگ‌نوردی طبیعت, داوینو, وردیج, همت غرب',
   })
 
   useEffect(() => { window.scrollTo(0, 0) }, [])
@@ -218,8 +218,8 @@ export default function NatureKidsRegister() {
               <div style={{ color: 'var(--accent)', fontSize: 12, fontWeight: 800, marginBottom: 10 }}>برنامه آموزشی کودکان</div>
               <h1 style={{ fontSize: 'clamp(26px, 5vw, 38px)', lineHeight: 1.3, marginBottom: 12 }}>سنگ‌نوردی طبیعت ویژه کودکان</h1>
               <p style={{ color: 'var(--t60)', lineHeight: 1.9 }}>
-                آکادمی سنگ‌نوردی داوینو در نظر دارد برنامه آموزشی سنگ‌نوردی طبیعت ویژه کودکان را برگزار کند.
-                در این برنامه، کودکان در کنار تجربه حضور در طبیعت، بر روی دیواره‌های طبیعی با حمایت مربیان سنگنوردی می‌کنند.
+                آکادمی سنگ‌نوردی داوینو در نظر دارد در روز جمعه ۳ مهر ماه، برنامه آموزشی سنگ‌نوردی طبیعت ویژه کودکان را در منطقه وردیج، واقع در انتهای اتوبان همت غرب برگزار کند.
+                در این برنامه، کودکان در کنار تجربه حضور در طبیعت، با اصول اولیه سنگ‌نوردی در طبیعت آشنا شده و یک تجربه جذاب و متفاوت را در محیطی ایمن و تحت نظر مربیان آکادمی خواهند داشت.
               </p>
             </div>
 
@@ -227,15 +227,15 @@ export default function NatureKidsRegister() {
               <div className="nk-meta">
                 <div className="nk-meta-item">
                   <div className="k">زمان برنامه</div>
-                  <div className="v">چهارشنبه ۴ شهریورماه</div>
+                  <div className="v">جمعه ۳ مهر ماه</div>
                 </div>
                 <div className="nk-meta-item">
                   <div className="k">ساعت حضور</div>
                   <div className="v">۸ صبح</div>
                 </div>
-                <div className="nk-meta-item">
+                <div className="nk-meta-item" style={{ gridColumn: '1 / -1' }}>
                   <div className="k">محل برگزاری</div>
-                  <div className="v">منطقه گسیل، جاده چالوس</div>
+                  <div className="v">منطقه وردیج، انتهای اتوبان همت غرب</div>
                 </div>
                 <div className="nk-meta-item" style={{ gridColumn: '1 / -1' }}>
                   <div className="k">پذیرایی</div>
