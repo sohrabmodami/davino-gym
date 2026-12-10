@@ -23,13 +23,14 @@ const YoutubeIcon = () => (
   </svg>
 )
 
-const navLinks = [
+const navLinksPre = [
   { label: 'خانه',      href: '/#hero' },
   { label: 'درباره ما', href: '/#about' },
   { label: 'خدمات',     href: '/#services' },
   { label: 'مربیان',    href: '/#trainers' },
   { label: 'کلاس‌ها',   href: '/classes' },
-  { label: 'طبیعت کودکان', href: '/nature-kids' },
+]
+const navLinksPost = [
   { label: 'گالری',     href: '/#gallery' },
   { label: 'قیمت‌ها',   href: '/#pricing' },
   { label: 'تماس با ما',href: '/#contact' },
@@ -57,7 +58,11 @@ const ClockIcon = () => (
 )
 
 export default function Footer() {
-  const { settings } = useAdmin()
+  const { settings, programs = [] } = useAdmin()
+  const programLinks = programs
+    .filter(p => p.published && p.inMenu)
+    .map(p => ({ label: p.menuLabel || p.name, href: `/${p.slug}` }))
+  const navLinks = [...navLinksPre, ...programLinks, ...navLinksPost]
   const footerDescription = settings.footerDescription ?? 'از ۱۳۹۴ تاکنون، خانه‌ی سنگنوردان تهران. بزرگ‌ترین باشگاه سنگنوردی سرپوشیده با ۱۸ مسیر و ۱۵ متر ارتفاع.'
 
   const allSocials = [

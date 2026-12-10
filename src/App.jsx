@@ -14,7 +14,7 @@ import TrainerProfile from './pages/TrainerProfile'
 import Classes from './pages/Classes'
 import Register from './pages/Register'
 import WorkshopRegister from './pages/WorkshopRegister'
-import NatureKidsRegister from './pages/NatureKidsRegister'
+import ProgramPage from './pages/ProgramPage'
 import NatureKidsBanner from './components/NatureKidsBanner'
 import Blog from './pages/Blog'
 import Article from './pages/Article'
@@ -70,12 +70,13 @@ export default function App() {
           <Route path="/classes" element={<ErrorBoundary><Classes /></ErrorBoundary>} />
           <Route path="/register" element={<ErrorBoundary><Register /></ErrorBoundary>} />
           <Route path="/workshop" element={<ErrorBoundary><WorkshopRegister /></ErrorBoundary>} />
-          <Route path="/nature-kids" element={<ErrorBoundary><NatureKidsRegister /></ErrorBoundary>} />
           <Route path="/blog" element={<ErrorBoundary><Blog /></ErrorBoundary>} />
           <Route path="/blog/:slug" element={<ErrorBoundary><Article /></ErrorBoundary>} />
           <Route path="/wall-construction" element={<ErrorBoundary><WallConstruction /></ErrorBoundary>} />
           <Route path="/management" element={<ErrorBoundary><Management /></ErrorBoundary>} />
           <Route path="/admin/*" element={<ErrorBoundary><AdminApp /></ErrorBoundary>} />
+          {/* برنامه‌های داینامیک روی ریشه: davinclimb.com/<slug> — باید آخر باشد تا روت‌های ثابت اولویت داشته باشند */}
+          <Route path="/:slug" element={<ErrorBoundary><ProgramPage /></ErrorBoundary>} />
         </Routes>
       </BrowserRouter>
     </AdminProvider>

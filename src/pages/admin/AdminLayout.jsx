@@ -9,6 +9,8 @@ const PAGE_TITLES = {
   '/admin/pricing': 'قیمت‌ها',
   '/admin/classes': 'کلاس‌ها',
   '/admin/blog': 'بلاگ',
+  '/admin/programs': 'برنامه‌ها',
+  '/admin/program-registrations': 'ثبت‌نام برنامه‌ها',
   '/admin/gallery': 'گالری',
   '/admin/messages': 'پیام‌ها',
   '/admin/registrations': 'درخواست‌های ثبت‌نام',
@@ -37,6 +39,14 @@ const navItems = [
   {
     path: '/admin/blog', label: 'بلاگ',
     icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>,
+  },
+  {
+    path: '/admin/programs', label: 'برنامه‌ها',
+    icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>,
+  },
+  {
+    path: '/admin/program-registrations', label: 'ثبت‌نام برنامه‌ها',
+    icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>,
   },
   {
     path: '/admin/gallery', label: 'گالری',

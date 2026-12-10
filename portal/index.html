@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>داوین گروپ | Davin Group</title>
+  <meta name="description" content="گروه داوین — فروشگاه داوین و باشگاه سنگنوردی داوینو. انتخاب کنید کدام مجموعه را می‌خواهید." />
+  <link rel="icon" href="/assets/davin-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #275EAA; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { font-family: 'Vazirmatn', Tahoma, sans-serif; background: #0d0d10; overflow-x: hidden; }
+
+    .portal { display: flex; min-height: 100vh; position: relative; }
+
+    .group-logo {
+      position: absolute; top: clamp(20px, 3.5vw, 38px); left: 50%; transform: translateX(-50%);
+      z-index: 5; text-align: center; pointer-events: none;
+    }
+    .group-logo .gl-main { font: 900 clamp(24px, 3.6vw, 38px)/1 'Vazirmatn', sans-serif; letter-spacing: .24em; color: #7b828d; direction: ltr; }
+    .group-logo .gl-sub { font: 600 clamp(10px, 1.3vw, 13px)/1 'Vazirmatn', sans-serif; letter-spacing: .52em; color: #9aa1ab; margin-top: 7px; direction: ltr; }
+
+    .side {
+      flex: 1; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: clamp(70px, 10vw, 130px) clamp(24px, 4vw, 56px) clamp(44px, 6vw, 76px);
+      text-align: center; text-decoration: none; transition: flex .4s ease;
+    }
+    .side.climb {
+      background:
+        linear-gradient(150deg, rgba(10,12,18,.72) 0%, rgba(6,7,11,.80) 55%, rgba(0,0,0,.90) 100%),
+        url(/assets/bg-climb.jpg);
+      background-size: cover; background-position: center;
+      color: #fff;
+    }
+    .side.store {
+      background:
+        linear-gradient(150deg, rgba(255,255,255,.70) 0%, rgba(240,243,246,.78) 55%, rgba(226,231,237,.86) 100%),
+        url(/assets/bg-store.jpg);
+      background-size: cover; background-position: center;
+      color: #141418;
+    }
+
+    .side-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; max-width: 440px; width: 100%; }
+
+    .logo-full { height: clamp(78px, 10.5vw, 120px); width: auto; max-width: 100%; margin-bottom: 4px; }
+    .mark-img { height: clamp(72px, 9.5vw, 110px); width: auto; margin-bottom: 18px; }
+    .word-img { height: clamp(26px, 3.2vw, 40px); width: auto; max-width: 78%; }
+
+    .rule { width: 56px; height: 2px; background: var(--accent); border-radius: 2px; margin: clamp(22px, 3vw, 30px) 0; opacity: .85; }
+
+    .title-fa { font: 800 clamp(20px, 2.6vw, 30px)/1.5 'Vazirmatn', sans-serif; margin-bottom: 8px; }
+    .title-en { font: 700 clamp(12px, 1.5vw, 15px)/1.4 'Vazirmatn', sans-serif; letter-spacing: .2em; color: var(--accent); direction: ltr; margin-bottom: clamp(26px, 4vw, 40px); }
+
+    .enter {
+      display: inline-flex; align-items: center; gap: 12px;
+      font: 800 clamp(14px, 1.7vw, 17px) 'Vazirmatn', sans-serif;
+      padding: 15px 34px; border-radius: 12px; border: 1.6px solid var(--accent);
+      transition: all .22s ease;
+    }
+    .enter svg { width: 18px; height: 18px; transition: transform .22s ease; }
+    .side.store .enter { color: var(--accent); border-color: rgba(37,94,170,.55); }
+    .side.climb .enter { color: #fff; border-color: rgba(255,255,255,.4); }
+
+    .side:hover { flex: 1.12; }
+    .side:hover .enter { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 14px 34px rgba(37,94,170,.4); transform: translateY(-2px); }
+    .side:hover .enter svg { transform: translateX(-5px); }
+
+    @media (max-width: 760px) {
+      .portal { flex-direction: column; }
+      .side { min-height: 52vh; padding: clamp(80px, 16vw, 110px) 24px 46px; }
+      .side:hover { flex: 1; }
+      .group-logo { top: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal">
+    <div class="group-logo">
+      <div class="gl-main">DAVIN</div>
+      <div class="gl-sub">GROUP</div>
+    </div>
+
+    <!-- باشگاه داوینو (راست در RTL) -->
+    <a class="side climb" href="https://davinclimb.com" aria-label="ورود به باشگاه سنگنوردی داوینو">
+      <div class="side-inner">
+        <img class="logo-full" src="/assets/davino-logo-light.png" alt="DAVINO CLIMBING" />
+        <div class="rule"></div>
+        <div class="title-fa">باشگاه سنگنوردی داوینو</div>
+        <div class="title-en">DAVINO CLIMBING CLUB</div>
+        <span class="enter">ورود به باشگاه
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- فروشگاه داوین (چپ در RTL) -->
+    <a class="side store" href="https://davin.ir" aria-label="ورود به فروشگاه داوین">
+      <div class="side-inner">
+        <img class="mark-img" src="/assets/davin-mark.svg" alt="" />
+        <img class="word-img" src="/assets/davin-logo.svg" alt="DAVIN STORE" />
+        <div class="rule"></div>
+        <div class="title-fa">فروشگاه داوین</div>
+        <div class="title-en">DAVIN STORE</div>
+        <span class="enter">ورود به فروشگاه
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </span>
+      </div>
+    </a>
+  </div>
+</body>
+</html>
