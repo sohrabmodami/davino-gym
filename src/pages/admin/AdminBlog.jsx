@@ -111,25 +111,7 @@ function Editor({ initial, existingSlugs, onSave, onCancel }) {
       </div>
 
       <div className="blog-sec">
-        <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--text)', marginBottom: 4 }}>تنظیمات سئو (SEO)</div>
-        <div className="blog-hint" style={{ marginBottom: 16 }}>برای دیده‌شدن بهتر مقاله در گوگل این بخش‌ها را کامل کن.</div>
-
-        <label className="blog-lbl">عنوان سئو (Meta Title)</label>
-        <input className="blog-inp" value={form.metaTitle} onChange={e => set('metaTitle', e.target.value)} placeholder="اگر خالی بماند از عنوان مقاله استفاده می‌شود" />
-        <div className="blog-hint">{(form.metaTitle || form.title).length} نویسه — پیشنهاد: زیر ۶۰ نویسه</div>
-
-        <div style={{ marginTop: 16 }}>
-          <label className="blog-lbl">توضیحات سئو (Meta Description)</label>
-          <textarea className="blog-inp" rows={2} value={form.metaDescription} onChange={e => set('metaDescription', e.target.value)} placeholder="اگر خالی بماند از خلاصه استفاده می‌شود" />
-          <div className="blog-hint">{(form.metaDescription || form.excerpt).length} نویسه — پیشنهاد: ۱۲۰ تا ۱۶۰ نویسه</div>
-        </div>
-
-        <div style={{ marginTop: 16 }}>
-          <label className="blog-lbl">کلمات کلیدی (با ویرگول جدا کن)</label>
-          <input className="blog-inp" value={form.keywords} onChange={e => set('keywords', e.target.value)} placeholder="سنگنوردی, بولدرینگ, آموزش سنگنوردی" />
-        </div>
-
-        <label style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 18, cursor: 'pointer', userSelect: 'none' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', userSelect: 'none' }}>
           <input type="checkbox" checked={form.published} onChange={e => set('published', e.target.checked)} style={{ width: 18, height: 18, accentColor: '#275EAA' }} />
           <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text)' }}>منتشر شود (در سایت نمایش داده شود)</span>
         </label>
