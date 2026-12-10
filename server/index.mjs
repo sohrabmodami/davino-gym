@@ -33,6 +33,7 @@ const MSG_FILE = path.join(DATA_DIR, 'messages.json')
 const REG_FILE = path.join(DATA_DIR, 'registrations.json')
 const WORKSHOP_FILE = path.join(DATA_DIR, 'workshop-registrations.json')
 const NATURE_KIDS_FILE = path.join(DATA_DIR, 'nature-kids-registrations.json')
+const PROGRAM_REG_FILE = path.join(DATA_DIR, 'program-registrations.json')
 const DIST_DIR = path.join(ROOT, 'dist')
 const UPLOAD_DIR = path.join(__dirname, 'uploads')
 
@@ -267,6 +268,41 @@ async function writeNatureKidsRegistrations(arr) {
   await fsp.rename(tmp, NATURE_KIDS_FILE)
 }
 
+// ── ثبت‌نام‌های برنامه‌های داینامیک (program-registrations) ──
+// مقادیر حساس (شماره تماس/کدملی) در فایل رمزنگاری می‌شوند. هر آیتم { key, label, value }.
+const PROGRAM_SENSITIVE_RE = /(phone|mobile|tel|national|melli|code)/i
+function encryptProgramReg(reg) {
+  const items = (reg.items || []).map(it => {
+    if (it && typeof it.value === 'string' && PROGRAM_SENSITIVE_RE.test(it.key || '') && it.value && !isEncrypted(it.value)) {
+      return { ...it, value: encrypt(it.value) }
+    }
+    return it
+  })
+  return { ...reg, items }
+}
+function decryptProgramReg(reg) {
+  const items = (reg.items || []).map(it => {
+    if (it && typeof it.value === 'string' && isEncrypted(it.value)) {
+      return { ...it, value: decrypt(it.value) }
+    }
+    return it
+  })
+  return { ...reg, items }
+}
+async function readProgramRegsRaw() {
+  const data = await readJson(PROGRAM_REG_FILE)
+  return Array.isArray(data) ? data : []
+}
+async function readProgramRegistrations() {
+  return (await readProgramRegsRaw()).map(decryptProgramReg)
+}
+async function writeProgramRegistrations(arr) {
+  const enc = arr.map(encryptProgramReg)
+  const tmp = PROGRAM_REG_FILE + '.tmp'
+  await fsp.writeFile(tmp, JSON.stringify(enc))
+  await fsp.rename(tmp, PROGRAM_REG_FILE)
+}
+
 // ── محدودیت تلاش لاگین ──
 const loginAttempts = new Map()
 const MAX_FAILS = 6
@@ -413,7 +449,7 @@ function validateContent(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     return 'body must be an object'
   }
-  const allowedKeys = new Set(['trainers', 'classes', 'gallery', 'pricing', 'settings', 'articles'])
+  const allowedKeys = new Set(['trainers', 'classes', 'gallery', 'pricing', 'settings', 'articles', 'programs'])
   for (const key of Object.keys(data)) {
     if (!allowedKeys.has(key)) return `unexpected key: ${key}`
   }
@@ -423,6 +459,7 @@ function validateContent(data) {
   if (data.pricing !== undefined && !Array.isArray(data.pricing)) return 'pricing must be an array'
   if (data.settings !== undefined && (typeof data.settings !== 'object' || Array.isArray(data.settings))) return 'settings must be an object'
   if (data.articles !== undefined && !Array.isArray(data.articles)) return 'articles must be an array'
+  if (data.programs !== undefined && !Array.isArray(data.programs)) return 'programs must be an array'
 
   for (const t of (data.trainers || [])) {
     if (!t || typeof t !== 'object') return 'each trainer must be an object'
@@ -453,6 +490,11 @@ function validateContent(data) {
 
   for (const a of (data.articles || [])) {
     if (!a || typeof a !== 'object') return 'each article must be an object'
+  }
+
+  for (const pr of (data.programs || [])) {
+    if (!pr || typeof pr !== 'object') return 'each program must be an object'
+    if (pr.slug && typeof pr.slug !== 'string') return 'program slug must be a string'
   }
 
   return null
@@ -823,6 +865,82 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { ok: false, error: 'اطلاعات درخواست‌ها معتبر نیست' })
       }
       await writeNatureKidsRegistrations(body.registrations)
+      return sendJson(res, 200, { ok: true })
+    } catch { return sendJson(res, 400, { ok: false, error: 'دادهٔ نامعتبر' }) }
+  }
+
+  // ── ثبت‌نام برنامه‌های داینامیک (مدیریت‌شده از پنل) ──
+  if (p === '/api/program-registrations' && req.method === 'POST') {
+    const ip = clientIp(req)
+    if (msgRateLimited(ip)) return sendJson(res, 429, { ok: false, error: 'تعداد درخواست‌ها زیاد است — کمی بعد دوباره تلاش کن' })
+    try {
+      const body = JSON.parse((await readBody(req)) || '{}')
+      if (String(body.company || '').trim()) return sendJson(res, 200, { ok: true }) // honeypot
+
+      const slug = String(body.slug || '').trim()
+      if (!slug) return sendJson(res, 400, { ok: false, error: 'برنامه مشخص نیست' })
+
+      const content = await readContent()
+      const program = (content?.programs || []).find(x => x && x.slug === slug && x.published)
+      if (!program) return sendJson(res, 404, { ok: false, error: 'برنامه یافت نشد' })
+
+      const values = (body.values && typeof body.values === 'object' && !Array.isArray(body.values)) ? body.values : {}
+      const allFields = (program.formSections || []).flatMap(s => s.fields || [])
+
+      const items = []
+      for (const f of allFields) {
+        if (!f || !f.key) continue
+        let raw = values[f.key]
+        raw = raw == null ? '' : String(raw)
+        if (f.type === 'tel') {
+          raw = normalizeDigits(raw).replace(/\D/g, '').slice(0, 11)
+          if (f.required && !/^09\d{9}$/.test(raw)) return sendJson(res, 400, { ok: false, error: `«${f.label || f.key}» باید شماره موبایل معتبر ۱۱ رقمی باشد` })
+          if (raw && !f.required && !/^0\d{7,11}$/.test(raw)) { /* اختیاری: اجازه بده */ }
+        } else if (f.type === 'number') {
+          raw = normalizeDigits(raw).replace(/\D/g, '').slice(0, 6)
+        } else {
+          raw = raw.trim().slice(0, 2000)
+        }
+        if (f.required && !raw) return sendJson(res, 400, { ok: false, error: `«${f.label || f.key}» الزامی است` })
+        items.push({ key: f.key, label: f.label || f.key, value: raw })
+      }
+
+      if (program.consentText && body.consent !== true) {
+        return sendJson(res, 400, { ok: false, error: 'برای ثبت‌نام، تأیید رضایت لازم است' })
+      }
+
+      const list = await readProgramRegsRaw()
+      list.unshift(encryptProgramReg({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+        slug,
+        programName: String(program.name || '').slice(0, 160),
+        items,
+        price: program.price || '',
+        consent: !!program.consentText,
+        status: 'pending',
+        date: new Date().toISOString(),
+      }))
+      if (list.length > 5000) list.length = 5000
+      await writeProgramRegistrations(list)
+      noteMsgSubmit(ip)
+      return sendJson(res, 200, { ok: true })
+    } catch { return sendJson(res, 400, { ok: false, error: 'دادهٔ نامعتبر' }) }
+  }
+
+  if (p === '/api/program-registrations' && req.method === 'GET') {
+    if (!isAuthed(req)) return sendJson(res, 401, { ok: false, error: 'دسترسی غیرمجاز' })
+    return sendJson(res, 200, { ok: true, registrations: await readProgramRegistrations() })
+  }
+
+  if (p === '/api/program-registrations' && req.method === 'PUT') {
+    if (!isAuthed(req)) return sendJson(res, 401, { ok: false, error: 'دسترسی غیرمجاز' })
+    try {
+      const body = JSON.parse((await readBody(req)) || '{}')
+      const allowedStatuses = new Set(['pending', 'contacted', 'completed', 'cancelled'])
+      if (!Array.isArray(body.registrations) || body.registrations.some(item => !item || !item.id || !allowedStatuses.has(item.status))) {
+        return sendJson(res, 400, { ok: false, error: 'اطلاعات درخواست‌ها معتبر نیست' })
+      }
+      await writeProgramRegistrations(body.registrations)
       return sendJson(res, 200, { ok: true })
     } catch { return sendJson(res, 400, { ok: false, error: 'دادهٔ نامعتبر' }) }
   }

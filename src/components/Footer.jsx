@@ -1,6 +1,10 @@
 import Logo from './Logo'
 import { useAdmin } from '../data/adminStore.jsx'
 
+// نسخه و تاریخ build در vite.config به‌صورت گلوبال تزریق می‌شوند
+const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '—'
+const BUILD_DATE = typeof __BUILD_DATE__ !== 'undefined' ? __BUILD_DATE__ : ''
+
 const InstagramIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
@@ -22,13 +26,14 @@ const YoutubeIcon = () => (
   </svg>
 )
 
-const navLinks = [
+const navLinksPre = [
   { label: 'خانه',      href: '/#hero' },
   { label: 'درباره ما', href: '/#about' },
   { label: 'خدمات',     href: '/#services' },
   { label: 'مربیان',    href: '/#trainers' },
   { label: 'کلاس‌ها',   href: '/classes' },
-  { label: 'طبیعت کودکان', href: '/nature-kids' },
+]
+const navLinksPost = [
   { label: 'گالری',     href: '/#gallery' },
   { label: 'قیمت‌ها',   href: '/#pricing' },
   { label: 'تماس با ما',href: '/#contact' },
@@ -56,7 +61,11 @@ const ClockIcon = () => (
 )
 
 export default function Footer() {
-  const { settings } = useAdmin()
+  const { settings, programs = [] } = useAdmin()
+  const programLinks = programs
+    .filter(p => p.published && p.inMenu)
+    .map(p => ({ label: p.menuLabel || p.name, href: `/${p.slug}` }))
+  const navLinks = [...navLinksPre, ...programLinks, ...navLinksPost]
   const footerDescription = settings.footerDescription ?? 'از ۱۳۹۴ تاکنون، خانه‌ی سنگنوردان تهران. بزرگ‌ترین باشگاه سنگنوردی سرپوشیده با ۱۸ مسیر و ۱۵ متر ارتفاع.'
 
   const allSocials = [
@@ -182,6 +191,9 @@ export default function Footer() {
           >
             Design &amp; Developed by Sohrab Modami
           </a>
+          <p style={{ fontSize: 11, color: 'rgba(255,255,255,.22)', fontFamily: 'var(--font-latin)', letterSpacing: '.03em', direction: 'ltr', marginTop: 2 }}>
+            v{APP_VERSION} · build {BUILD_DATE}
+          </p>
         </div>
       </div>
 

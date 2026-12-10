@@ -1,14 +1,17 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import Logo from './Logo'
+import { useAdmin } from '../data/adminStore.jsx'
 
-const navLinks = [
+// لینک‌های برنامه‌ها (inMenu) بین این دو بخش تزریق می‌شوند — از پنل ادمین کنترل می‌شود
+const navLinksPre = [
   { label: 'خانه',        id: 'hero' },
   { label: 'خدمات',       id: 'services' },
   { label: 'ساخت دیواره', id: 'climbing-wall' },
   { label: 'مربیان',      id: 'trainers' },
   { label: 'کلاس‌ها',     href: '/classes' },
-  { label: 'طبیعت کودکان', href: '/nature-kids' },
+]
+const navLinksPost = [
   { label: 'بلاگ',        href: '/blog' },
   { label: 'گالری',       id: 'gallery' },
   { label: 'قیمت‌ها',     id: 'pricing' },
@@ -134,6 +137,13 @@ export default function Navbar() {
   const navigate = useNavigate()
   const location = useLocation()
   const isHome = location.pathname === '/'
+  const { programs = [] } = useAdmin()
+
+  // برنامه‌هایی که ادمین «نمایش در منو» را روشن کرده، بین کلاس‌ها و بلاگ می‌آیند
+  const programLinks = programs
+    .filter(p => p.published && p.inMenu)
+    .map(p => ({ label: p.menuLabel || p.name, href: `/${p.slug}` }))
+  const navLinks = [...navLinksPre, ...programLinks, ...navLinksPost]
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''

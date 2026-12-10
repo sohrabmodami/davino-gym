@@ -13,6 +13,8 @@ import AdminMessages from './AdminMessages'
 import AdminRegistrations from './AdminRegistrations'
 import AdminWorkshop from './AdminWorkshop'
 import AdminNatureKids from './AdminNatureKids'
+import AdminPrograms from './AdminPrograms'
+import AdminProgramRegistrations from './AdminProgramRegistrations'
 
 const SESSION_KEY = 'davino_admin_auth'
 const TOKEN_KEY = 'davino_admin_token'
@@ -50,6 +52,8 @@ export default function AdminApp() {
         <Route path="/gallery" element={<AdminGallery />} />
         <Route path="/classes" element={<AdminClasses />} />
         <Route path="/blog" element={<AdminBlog />} />
+        <Route path="/programs" element={<AdminPrograms />} />
+        <Route path="/program-registrations" element={<AdminProgramRegistrations />} />
         <Route path="/messages" element={<AdminMessages />} />
         <Route path="/registrations" element={<AdminRegistrations />} />
         <Route path="/workshop" element={<AdminWorkshop />} />

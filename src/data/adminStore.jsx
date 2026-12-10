@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 import { trainers as defaultTrainers } from './trainers'
 import { articles as defaultArticles } from './articles'
+import { programs as defaultPrograms } from './programs'
 
 const STORAGE_KEY = 'davino_admin_v2' // v2: گالری از کش حذف شد؛ کش قدیمی (خرابِ فراتر از سقف) دور ریخته می‌شود
 
@@ -158,6 +159,7 @@ export function AdminProvider({ children }) {
   const [settings, setSettings] = useState(stored?.settings ?? defaultSettings)
   const [classes, setClasses] = useState(storedClasses)
   const [articles, setArticles] = useState(Array.isArray(stored?.articles) ? stored.articles : defaultArticles)
+  const [programs, setPrograms] = useState(Array.isArray(stored?.programs) ? stored.programs : defaultPrograms)
   // تا وقتی از سرور نخوانده‌ایم، روی سرور نمی‌نویسیم (تا داده‌ی سرور با پیش‌فرض پاک نشود)
   const [hydrated, setHydrated] = useState(false)   // کامل (شامل گالری) — شرط نوشتن روی سرور
   const [coreReady, setCoreReady] = useState(false) // هستهٔ سبک آماده — شرط نمایش صفحه
@@ -177,6 +179,7 @@ export function AdminProvider({ children }) {
       if (data.settings && typeof data.settings === 'object') setSettings(data.settings)
       if (Array.isArray(data.classes)) setClasses(migrateClasses(data.classes, data.trainers || initialTrainers))
       if (Array.isArray(data.articles)) setArticles(data.articles)
+      if (Array.isArray(data.programs)) setPrograms(data.programs)
     }
 
     // مرحله ۱ — هستهٔ سبک (بدون گالری، ~۱مگ): سریع می‌رسد تا متن‌ها/هیرو زود درست شوند
@@ -198,7 +201,7 @@ export function AdminProvider({ children }) {
 
   // ── ذخیره: همیشه در localStorage (کش)، و روی سرور فقط وقتی ادمین وارد شده ──
   useEffect(() => {
-    const data = { trainers, gallery, pricing, settings, classes, articles }
+    const data = { trainers, gallery, pricing, settings, classes, articles, programs }
     save(data)
     if (!hydrated) return
     const token = getToken()
@@ -221,7 +224,7 @@ export function AdminProvider({ children }) {
         .catch(() => setSaveError('اتصال به سرور برقرار نشد — تغییرات فقط روی همین مرورگر ذخیره شد'))
     }, 600) // debounce تا چند ادیت پشت‌سرهم یک‌بار ذخیره شود
     return () => clearTimeout(t)
-  }, [trainers, gallery, pricing, settings, classes, articles, hydrated])
+  }, [trainers, gallery, pricing, settings, classes, articles, programs, hydrated])
 
   const updateTrainer = (id, patch) => {
     setTrainers(ts => ts.map(t => t.id === id ? { ...t, ...patch } : t))
@@ -270,14 +273,24 @@ export function AdminProvider({ children }) {
   const deleteArticle = (id) =>
     setArticles(as => as.filter(a => a.id !== id))
 
+  const addProgram = (item) =>
+    setPrograms(ps => [{ ...item, id: Date.now(), createdAt: new Date().toISOString() }, ...ps])
+
+  const updateProgram = (id, patch) =>
+    setPrograms(ps => ps.map(p => p.id === id ? { ...p, ...patch } : p))
+
+  const deleteProgram = (id) =>
+    setPrograms(ps => ps.filter(p => p.id !== id))
+
   return (
     <AdminContext.Provider value={{
-      trainers, gallery, pricing, settings, classes, articles,
+      trainers, gallery, pricing, settings, classes, articles, programs,
       updateTrainer, deleteTrainer, addTrainer,
       updatePlan, updateSettings,
       deleteGalleryItem, addGalleryItems, reorderGallery,
       addClass, updateClass, deleteClass,
       addArticle, updateArticle, deleteArticle,
+      addProgram, updateProgram, deleteProgram,
       hydrated, coreReady, ready: coreReady || hadCache,
       saveError, clearSaveError: () => setSaveError(null),
     }}>
