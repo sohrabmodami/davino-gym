@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import RichText from '../components/RichText'
-import useSeo from '../hooks/useSeo'
 import { useAdmin } from '../data/adminStore.jsx'
 
 const CONTENT = `فضایی متفاوت برای ورزش، آموزش و هیجان
@@ -115,12 +114,6 @@ const CONTENT = `فضایی متفاوت برای ورزش، آموزش و هی�
 export default function WallConstruction() {
   const { settings } = useAdmin()
   const mobile = settings.mobile
-
-  useSeo({
-    title: 'طراحی و احداث دیواره سنگنوردی | آکادمی سنگنوردی داوینو',
-    description: 'خدمات طراحی، ساخت و تجهیز انواع دیواره سنگنوردی در مدارس، مهدکودک‌ها، باشگاه‌ها و منازل توسط آکادمی سنگنوردی داوینو در سراسر ایران.',
-    keywords: 'احداث دیواره سنگنوردی, ساخت دیواره سنگنوردی, طراحی دیواره سنگنوردی, گیره سنگنوردی, تجهیزات سنگنوردی, داوینو',
-  })
 
   useEffect(() => { window.scrollTo(0, 0) }, [])
 

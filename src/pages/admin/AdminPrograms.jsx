@@ -49,7 +49,6 @@ const randKey = () => 'f' + Math.random().toString(36).slice(2, 7)
 
 const emptyProgram = {
   slug: '', name: '', published: true, inMenu: false, menuLabel: '',
-  seo: { title: '', description: '', keywords: '' },
   hero: { badge: '', title: '', subtitle: '', description: '' },
   metaCards: [],
   infoSections: [],
@@ -60,13 +59,12 @@ const emptyProgram = {
 }
 
 function Editor({ initial, existingSlugs, onSave, onCancel }) {
-  const [f, setF] = useState(() => ({ ...emptyProgram, ...initial, seo: { ...emptyProgram.seo, ...initial.seo }, hero: { ...emptyProgram.hero, ...initial.hero } }))
+  const [f, setF] = useState(() => ({ ...emptyProgram, ...initial, hero: { ...emptyProgram.hero, ...initial.hero } }))
   const [slugTouched, setSlugTouched] = useState(!!initial.slug)
   const [err, setErr] = useState('')
 
   const set = (patch) => setF(c => ({ ...c, ...patch }))
   const setHero = (k, v) => setF(c => ({ ...c, hero: { ...c.hero, [k]: v } }))
-  const setSeo = (k, v) => setF(c => ({ ...c, seo: { ...c.seo, [k]: v } }))
   const onName = (v) => setF(c => ({ ...c, name: v, slug: slugTouched ? c.slug : slugify(v) }))
 
   // meta cards
@@ -260,17 +258,7 @@ function Editor({ initial, existingSlugs, onSave, onCancel }) {
         <input className="pgx-inp" value={f.successTitle} onChange={e => set({ successTitle: e.target.value })} />
       </div>
 
-      <div className="pgx-sec">
-        <div className="pgx-h">سئو (SEO)</div>
-        <label className="pgx-lbl">عنوان سئو</label>
-        <input className="pgx-inp" value={f.seo.title} onChange={e => setSeo('title', e.target.value)} placeholder="اگر خالی بماند از نام برنامه استفاده می‌شود" />
-        <label className="pgx-lbl" style={{ marginTop: 12 }}>توضیحات سئو</label>
-        <textarea className="pgx-inp" rows={2} value={f.seo.description} onChange={e => setSeo('description', e.target.value)} style={{ resize: 'vertical' }} />
-        <label className="pgx-lbl" style={{ marginTop: 12 }}>کلمات کلیدی</label>
-        <input className="pgx-inp" value={f.seo.keywords} onChange={e => setSeo('keywords', e.target.value)} placeholder="با ویرگول جدا کن" />
-      </div>
-
-      {err && <div style={{ fontSize: 13, color: '#ef4444', background: 'rgba(239,68,68,.1)', border: '1px solid rgba(239,68,68,.25)', borderRadius: 10, padding: '10px 14px', marginBottom: 14 }}>{err}</div>}
+      {err &&<div style={{ fontSize: 13, color: '#ef4444', background: 'rgba(239,68,68,.1)', border: '1px solid rgba(239,68,68,.25)', borderRadius: 10, padding: '10px 14px', marginBottom: 14 }}>{err}</div>}
       <div style={{ display: 'flex', gap: 12, position: 'sticky', bottom: 0, background: 'var(--ad-page)', padding: '12px 0' }}>
         <button className="pgx-btn pgx-primary" onClick={submit}>ذخیره برنامه</button>
         <button className="pgx-btn pgx-ghost" onClick={onCancel}>انصراف</button>

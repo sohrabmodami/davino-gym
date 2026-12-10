@@ -15,12 +15,6 @@ export const programs = [
     published: true,
     createdAt: '2026-08-01T00:00:00.000Z',
 
-    seo: {
-      title: 'ثبت‌نام سنگ‌نوردی طبیعت کودکان | آکادمی داوینو',
-      description: 'ثبت‌نام برنامه آموزشی سنگ‌نوردی طبیعت ویژه کودکان — دوشنبه ۲ شهریور، منطقه گسیل، جاده چالوس.',
-      keywords: 'سنگ‌نوردی کودکان, سنگ‌نوردی طبیعت, داوینو, گسیل, جاده چالوس',
-    },
-
     hero: {
       badge: 'برنامه آموزشی کودکان',
       title: 'سنگ‌نوردی طبیعت ویژه کودکان',
@@ -106,7 +100,6 @@ export const programs = [
 /* شکل کامل یک برنامه (مرجع):
 {
   id, slug, name, published, createdAt,
-  seo: { title, description, keywords },
   hero: { badge, title, subtitle, description },
   metaCards: [{ label, value, full }],
   infoSections: [{ title, items: [string] }],

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { useAdmin } from '../data/adminStore.jsx'
-import useSeo from '../hooks/useSeo'
 
 const faDate = (iso) => {
   try { return new Date(iso).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }) }
@@ -30,16 +29,10 @@ export default function Blog() {
     const q = query.trim().toLowerCase()
     return published.filter(a => {
       const okCat = cat === 'همه' || a.category === cat
-      const okQ = !q || `${a.title} ${a.excerpt} ${a.category} ${a.keywords || ''}`.toLowerCase().includes(q)
+      const okQ = !q || `${a.title} ${a.excerpt} ${a.category}`.toLowerCase().includes(q)
       return okCat && okQ
     })
   }, [published, query, cat])
-
-  useSeo({
-    title: 'بلاگ آکادمی سنگنوردی داوینو | مقالات آموزش سنگنوردی و بولدرینگ',
-    description: 'مقالات تخصصی سنگنوردی، بولدرینگ، آموزش و تجهیزات در بلاگ آکادمی سنگنوردی داوینو.',
-    keywords: 'بلاگ سنگنوردی, مقاله سنگنوردی, آموزش بولدرینگ, آکادمی داوینو',
-  })
 
   useEffect(() => { window.scrollTo(0, 0) }, [])
 

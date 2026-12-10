@@ -4,7 +4,6 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import RichText from '../components/RichText'
 import { useAdmin } from '../data/adminStore.jsx'
-import useSeo from '../hooks/useSeo'
 
 const faDate = (iso) => {
   try { return new Date(iso).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }) }
@@ -15,12 +14,6 @@ export default function Article() {
   const { slug } = useParams()
   const { articles = [], ready } = useAdmin()
   const article = articles.find(a => a.slug === slug && a.published)
-
-  useSeo(article ? {
-    title: article.metaTitle || article.title,
-    description: article.metaDescription || article.excerpt,
-    keywords: article.keywords,
-  } : {})
 
   useEffect(() => { window.scrollTo(0, 0) }, [slug])
 

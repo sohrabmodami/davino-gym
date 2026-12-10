@@ -3,7 +3,6 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Check } from '@phosphor-icons/react'
 import Logo from '../components/Logo'
 import BankCard from '../components/BankCard'
-import useSeo from '../hooks/useSeo'
 
 const PRICE = '۲،۵۰۰،۰۰۰'
 const TELEGRAM_PHONE = '09201246057'
@@ -100,12 +99,6 @@ export default function NatureKidsRegister() {
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState(previewSuccess)
-
-  useSeo({
-    title: 'ثبت‌نام سنگ‌نوردی طبیعت کودکان | آکادمی داوینو',
-    description: 'ثبت‌نام برنامه آموزشی سنگ‌نوردی طبیعت ویژه کودکان — جمعه ۳ مهر، منطقه وردیج، انتهای اتوبان همت غرب.',
-    keywords: 'سنگ‌نوردی کودکان, سنگ‌نوردی طبیعت, داوینو, وردیج, همت غرب',
-  })
 
   useEffect(() => { window.scrollTo(0, 0) }, [])
 

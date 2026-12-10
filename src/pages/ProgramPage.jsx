@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, Check } from '@phosphor-icons/react'
 import Logo from '../components/Logo'
 import BankCard from '../components/BankCard'
-import useSeo from '../hooks/useSeo'
 import { useAdmin } from '../data/adminStore.jsx'
 
 const normalizeDigits = (value) => String(value)
@@ -103,12 +102,6 @@ export default function ProgramPage() {
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState(false)
-
-  useSeo(program ? {
-    title: program.seo?.title || program.name,
-    description: program.seo?.description,
-    keywords: program.seo?.keywords,
-  } : {})
 
   useEffect(() => { window.scrollTo(0, 0) }, [slug])
 
